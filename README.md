@@ -88,4 +88,4 @@ To roll back, restore the previous open-local folder from the printed backup. Re
 
 Open Local is an independent community mod. The [MIT License](LICENSE) lets you use, modify, share and sell your own version. Keep the copyright and license notice with copies or substantial portions of the software.
 
-If Open Local saved you a few trips between machines, you can [buy me a NeuroCoffee ☕](https://www.buymeacoffee.com/netruner80b). Totally optional.
+If Open Local saved you a few trips between machines, you can [buy me a NeuroCoffee ☕](https://www.buymeacoffee.com/netruner80b).

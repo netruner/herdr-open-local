@@ -1,0 +1,1 @@
+{"title":"Open Local","place":"none","overlay":{"kind":"dialog","width":1100,"height":0.80},"palette":[{"title":"Open Local - Files, links and previews","command":"mod.open","args":{"name":"open-local"},"words":"finder pliki linki browser"}],"link_handlers":[{"kind":"file","pattern":".+"}]}

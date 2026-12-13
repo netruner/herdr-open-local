@@ -1,0 +1,26 @@
+export const pl={
+ download:"Pobierz wszystko",folder:"Pokaż folder",summary:(n,s,f)=>"Pobrano "+n+" · Pominięto "+s+" · Błędy "+f,
+ preferSaved:"Otwieraj z ulubionymi filtrami",
+ groups:["Wszystko","HTML","Obrazy","Dokumenty","Kod","WWW","Inne","★ Ulubione filtry","Zapisane pliki","Ostatnie"],
+ pin:"Dodaj do ulubionych filtrów",unpin:"Usuń z ulubionych filtrów",added:"Dodano filtr",removed:"Usunięto filtr",
+ settings:"Ustawienia",reload:"Odśwież",
+ search:"Szukaj po nazwie lub ścieżce…",open:"Otwórz",copy:"Kopiuj",close:"Zamknij",local:"Ten Mac",
+ loading:"Wczytuję…",empty:"Brak pasujących plików",tip:"↑ ↓  Wybór     ↵  Otwórz     Spacja  Quick Look     /  Szukaj",
+ preview:"PODGLĄD",missing:"Brak miniatury",source:"Na ekranie",older:"Z sesji",name:"Nazwa",path:"Ścieżka",link:"Adres",
+ copied:"Skopiowano",wait:"Pracuję…",done:"Przekazano do macOS",remove:"Usuń z zapisanych",star:"Zapisz w panelu",
+ saved:"Zapisano lokalnie. Ścieżka kopii w schowku",save:"Kopia + ścieżka",clear:"Wyczyść ostatnie",ssh:"Tunel SSH · 15 min",
+ tunnel:"Tunel otwarty na 15 minut",warning:"Dostępny tylko tekst terminala",terminal:"Wybierz terminal",selection:"Wybrano",
+};
+export const en={
+ download:"Download all",folder:"Show folder",summary:(n,s,f)=>"Saved "+n+" · Skipped "+s+" · Failed "+f,
+ preferSaved:"Start with favorite filters",
+ groups:["All","HTML","Images","Documents","Code","Web","Other","★ Favorite filters","Saved files","Recent"],
+ pin:"Add to favorite filters",unpin:"Remove from favorite filters",added:"Added filter",removed:"Removed filter",
+ settings:"Settings",reload:"Refresh",
+ search:"Search names and paths…",open:"Open",copy:"Copy",close:"Close",local:"This Mac",
+ loading:"Loading…",empty:"No matching files",tip:"↑ ↓  Select     ↵  Open     Space  Quick Look     /  Search",
+ preview:"PREVIEW",missing:"No thumbnail",source:"On screen",older:"From session",name:"Name",path:"Path",link:"URL",
+ copied:"Copied",wait:"Working…",done:"Sent to macOS",remove:"Unsave item",star:"Save item",
+ saved:"Saved locally. Local path copied",save:"Save + copy path",clear:"Clear recent",ssh:"SSH tunnel · 15 min",
+ tunnel:"Tunnel open for 15 minutes",warning:"Terminal text only",terminal:"Select a terminal",selection:"Selected",
+};

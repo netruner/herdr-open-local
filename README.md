@@ -4,7 +4,7 @@
 
 Your agent just made three HTML mockups on another machine. Open Local puts them in one searchable panel. Preview each one, open it in your local browser, or download the whole selection to compare later.
 
-![Open Local showing a remote session, file results and a Markdown preview](preview.png)
+![Open Local showing a remote session, file results and an HTML preview of an alpine travel site](preview.png)
 
 *Herdr on macOS with sample files. The panel follows your theme.*
 

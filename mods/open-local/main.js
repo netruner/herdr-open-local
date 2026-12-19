@@ -50,7 +50,8 @@ export default class OpenLocal extends View {
         this.saved=await favorites();
         if(!terminal) throw new Error(this.lang.terminal);
         this.data=await collect(terminal,files);
-        this.data.items=this.data.items.map(item=>({...item,host:this.data.host||""}));
+        this.data.items=this.data.items.map(item=>({...item,host:this.data.host||"",
+          directory:!!this.data.host&&item.url===this.data.cwd}));
         if(selection && selection.length>2){
           const hits=filtered(this.data.items,"all",selection);
           if(hits.length){
@@ -154,6 +155,7 @@ export default class OpenLocal extends View {
       return;
     }
     if(this.data.copyOnly){this.message="Python 3.10+ · "+l.copy;cx.notify();return;}
+    if(item.directory){this.message=l.remoteFolder;cx.notify();return;}
     if(action==="quick"&&web(url)) return;
     if(action==="open"&&item.host&&loopback(url))action="tunnel";
     this.busy=true;this.message=l.wait;cx.notify();
@@ -178,14 +180,14 @@ export default class OpenLocal extends View {
       const active=this.active===item;
       const act=(action,label)=>button(action+i,label,ctx=>this.go(ctx,item,action),action==="open"&&active);
       const row=h_flex().items_center().gap(6).child(div().flex_1().truncate().text_size(12).text_color(t.dim).child((this.group==="saved"?(item.host||l.local)+" · ":"")+filename(item.url)))
-        .when(!this.data.copyOnly,el=>el.child(act("open",item.host&&loopback(item.url)?"SSH ↗":l.open)));
-      if(!this.data.copyOnly&&!web(item.url)) row.child(act("finder",this.device.files));
+        .when(!this.data.copyOnly&&!item.directory,el=>el.child(act("open",item.host&&loopback(item.url)?"SSH ↗":l.open)));
+      if(!this.data.copyOnly&&!item.directory&&!web(item.url)) row.child(act("finder",this.device.files));
       list.child(v_flex().id("item"+i).flex_none().rounded(10).bg(t.background).p(11).gap(8)
         .border_1().border_color(active?t.accent:t.background)
         .on_hover((over,ctx)=>{if(over)this.select(i,ctx)})
         .on_click((_,ctx)=>{this.handle.focus();this.select(i,ctx)})
         .child(h_flex().items_center().gap(8)
-          .child(div().rounded(5).bg(t.hover).px(6).py(3).text_size(10).font_semibold().text_color(t.accent).child(kind(item.url)))
+          .child(div().rounded(5).bg(t.hover).px(6).py(3).text_size(10).font_semibold().text_color(t.accent).child(item.directory?l.directory:kind(item.url)))
           .child(div().flex_1().truncate().font_semibold().child(item.title))
           .child(div().text_color(t.accent).child(this.saved.some(x=>originKey(x)===originKey(item))?"★":item.visible?"●":"")))
         .child(row.child(act("copy",l.copy))));
@@ -211,21 +213,21 @@ export default class OpenLocal extends View {
         .child(div().text_size(20).font_semibold().child(url.split("/")[2].split("@").pop()))
         .child(div().text_size(12).text_color(t.dim).child(l===pl?"Bez wczytywania strony":"Page not loaded")));
     }
-    else frame.child(div().text_size(can?15:32).text_color(t.dim).child(can?(shot?l.missing:l.loading):kind(url)));
+    else frame.child(div().text_size(can?15:32).text_color(t.dim).child(item.directory?l.directory:can?(shot?l.missing:l.loading):kind(url)));
     const actions=h_flex().gap(7).child(act("open",item.host&&loopback(url)?l.ssh:l.open+"  ↵",true));
     if(!web(url))actions.child(act("quick",this.device.quick)).child(act("finder",this.device.files));
     const panel=v_flex().id("detail").w(446).flex_none().min_h(0).overflow_y_scrollbar().bg(t.background).rounded(12).p(16).gap(13)
       .child(h_flex().items_center().justify_between()
         .child(div().font_semibold().text_color(t.accent).child(l.preview))
-        .child(div().text_size(12).text_color(t.dim).child((l===en?kind(url):shot?.label)||kind(url))))
+        .child(div().text_size(12).text_color(t.dim).child(item.directory?l.directory:(l===en?kind(url):shot?.label)||kind(url))))
       .child(frame).child(div().text_size(17).font_semibold().child(item.title))
       .child(div().text_size(12).text_color(t.dim).child(url))
-      .when(!this.data.copyOnly,el=>el.child(actions))
+      .when(!this.data.copyOnly,el=>el.child(item.directory?div().text_color(t.dim).child(l.remoteFolder):actions))
       .child(div().h(1).bg(t.border))
       .child(div().text_size(11).text_color(t.dim).child(l.copy.toUpperCase()))
       .child(h_flex().gap(7).child(act("copy",web(url)?l.link:l.path)).child(act("name",l.name)).child(act("markdown","Markdown")));
     const tools=h_flex().gap(7).child(act("star",star?"★ "+l.remove:"☆ "+l.star));
-    if(!this.data.copyOnly&&item.host&&!web(url))tools.child(act("save",l.save));
+    if(!this.data.copyOnly&&!item.directory&&item.host&&!web(url))tools.child(act("save",l.save));
     panel.child(tools);
     const ext=extension(url);
     if(ext)panel.child(h_flex().child(this.filterStar(ext,l,true)));

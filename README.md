@@ -73,11 +73,17 @@ The installer merges existing favorites once into data/open-local/favorites.json
 
 ## Local checks and rollback
 
+Remote responses are transferred in frames below hc's 8 MiB stdout limit and
+verified by SHA-256. The existing 25 MB file/bundle limit still applies. Large
+responses require repeated reads; if the source changes, retry once it is stable.
+Remote session folders offer path copying; select a file to open or download it.
+
     python3 -B tests/verify.py
     python3 -B tests/test_v2.py
     node tests/test-model.mjs
     node tests/test-filter-panel.mjs
     python3 -B tests/test_downloads.py
+    python3 -B tests/test_transport.py
     herdr-app check mods/open-local
 
 To roll back, restore the previous open-local folder from the printed backup. Remove only the new menu, key and link handler entries if added during installation. Restore any earlier personal menu. Compare the backed-up layout and keys with current files to retain unrelated changes. For a first installation, remove the new mod folders after undoing their references. Do not copy backups or personal state into a release.

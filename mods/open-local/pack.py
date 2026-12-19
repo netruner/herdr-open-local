@@ -1,6 +1,7 @@
 from pathlib import Path
 import base64,json,sys,os
 p=Path(sys.argv[1])
+if p.is_dir(): sys.exit('Remote folder - select a file inside')
 if not p.is_absolute() or p.is_symlink() or not p.is_file(): sys.exit(2)
 root=p.parent
 files=[p]

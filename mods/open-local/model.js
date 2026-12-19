@@ -76,7 +76,7 @@ export function originKey(item){
 export function batchItems(rows){
   const files=new Map();
   for(const item of rows){
-    if(!web(item.url)&&/^(?:\/(?!\/)|[a-z]:[\\/]|file:\/\/\/)/i.test(item.url))
+    if(!item.directory&&!web(item.url)&&/^(?:\/(?!\/)|[a-z]:[\\/]|file:\/\/\/)/i.test(item.url))
       files.set(originKey(item),item);
   }
   return [...files.values()];

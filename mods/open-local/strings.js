@@ -1,4 +1,5 @@
 export const pl={
+ directory:"KATALOG",remoteFolder:"Katalog na zdalnym komputerze. Wybierz plik z listy lub skopiuj ścieżkę.",
  download:"Pobierz wszystko",folder:"Pokaż folder",summary:(n,s,f)=>"Pobrano "+n+" · Pominięto "+s+" · Błędy "+f,
  preferSaved:"Otwieraj z ulubionymi filtrami",
  groups:["Wszystko","HTML","Obrazy","Dokumenty","Kod","WWW","Inne","★ Ulubione filtry","Zapisane pliki","Ostatnie"],
@@ -12,6 +13,7 @@ export const pl={
  tunnel:"Tunel otwarty na 15 minut",warning:"Dostępny tylko tekst terminala",terminal:"Wybierz terminal",selection:"Wybrano",
 };
 export const en={
+ directory:"FOLDER",remoteFolder:"Folder on the remote computer. Select a file from the list or copy its path.",
  download:"Download all",folder:"Show folder",summary:(n,s,f)=>"Saved "+n+" · Skipped "+s+" · Failed "+f,
  preferSaved:"Start with favorite filters",
  groups:["All","HTML","Images","Documents","Code","Web","Other","★ Favorite filters","Saved files","Recent"],

@@ -1,5 +1,24 @@
 # Open Local 2.0 - szybki start
 
+**Aktualizacja 2.0.0-rc.6:** poprawiono otwieranie i pobieranie większych plików
+zdalnych. Limit odpowiedzi hc (8 MiB) ucinał dane i powodował błąd JSON
+„Unterminated string”. Transfer jest teraz dzielony na części i sprawdzany
+sumą SHA-256. Limit pliku/pakietu pozostaje 25 MB. Katalog bieżącej sesji ma
+oznaczenie „KATALOG” i pozwala skopiować ścieżkę; do otwarcia wybierz plik.
+
+Plugin nie aktualizuje się automatycznie. Jeśli masz wcześniejszą wersję,
+pobierz [nową paczkę ZIP](https://github.com/netruner/herdr-open-local/releases/download/v2.0.0-rc.6/Open-Local-2.0.0-rc.6.zip)
+i rozpakuj ją do nowego folderu. Przy uruchomionym Herdr zamknij panel Open Local
+i wykonaj z katalogu `herdr-open-local`:
+
+    python3 install.py
+    python3 install.py --apply
+
+Na Windows użyj `py -3`. Pierwsze polecenie pokazuje plan, drugie tworzy kopię
+zapasową i aktualizuje pliki pluginu. Zapisane pliki, filtry, wybrany język,
+historia, menu i skróty pozostają w profilu Herdr. Następnie otwórz panel
+ponownie. Na zdalnym komputerze niczego nie trzeba instalować.
+
 W Herdr naciśnij ⌘⇧O na Macu lub Ctrl+Shift+O na Windows i Linuksie, jeśli skrót został zainstalowany. Możesz też wybrać Open Local z palety poleceń lub z menu Shift + prawy przycisk, jeśli włączono rozszerzenie menu.
 
 Kliknij **⚙ Ustawienia** u góry i wybierz ulubione kategorie, np. HTML i Obrazy. Tutaj też znajdziesz odświeżanie, import, wklejanie, zmianę języka i czyszczenie listy ostatnich plików. Esc zwija ustawienia. Kolejne Esc zamyka panel. W podglądzie możesz też dodać pojedyncze rozszerzenie, np. .png. **Ulubione filtry** pokazują z bieżącej rozmowy wszystkie pozycje pasujące do co najmniej jednego wyboru. W ustawieniach ponownie kliknij kategorię, aby ją odznaczyć. Rozszerzenie usuniesz przyciskiem ×. Zaznacz **Otwieraj z ulubionymi filtrami**, żeby używać zestawu przy starcie. Bez wybranych filtrów panel otwiera „Wszystko”. Jeśli zestaw nie ma dopasowań, wybierz „Wszystko”, aby zobaczyć pozostałe pliki.

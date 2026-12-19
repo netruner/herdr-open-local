@@ -8,7 +8,7 @@ Your agent just made three HTML mockups on another machine. Open Local puts them
 
 *Herdr on macOS with sample files. The panel follows your theme.*
 
-[Download the preview release](https://github.com/netruner/herdr-open-local/releases/tag/v2.0.0-rc.5) · [Compatibility](COMPATIBILITY.md) · [Build recipe](RECIPE.md) · [Po polsku](INSTRUKCJA.md)
+[Download the preview release](https://github.com/netruner/herdr-open-local/releases/tag/v2.0.0-rc.6) · [Compatibility](COMPATIBILITY.md) · [Build recipe](RECIPE.md) · [Po polsku](INSTRUKCJA.md)
 
 ## What you can do
 
@@ -21,11 +21,11 @@ Your agent just made three HTML mockups on another machine. Open Local puts them
 | Keep one result handy | **Save item** remembers that file or link with its source machine. |
 | Collect a set of deliverables | **Download all** saves the filtered files in a new folder under Downloads. |
 
-**Public preview · 2.0.0-rc.5.** The most thoroughly tested setup is Codex CLI on macOS with a local or remote Mac. Windows, Linux and other clients have partial coverage. Read the [test matrix](COMPATIBILITY.md) before relying on a particular combination.
+**Public preview · 2.0.0-rc.6.** Fixes remote files failing to open or download with an “Unterminated string” JSON error when hc cuts large responses at 8 MiB. The most thoroughly tested setup is Codex CLI on macOS with a local or remote Mac. Windows, Linux and other clients have partial coverage. Read the [test matrix](COMPATIBILITY.md) before relying on a particular combination.
 
 ## Quick start
 
-Download and extract the [release ZIP](https://github.com/netruner/herdr-open-local/releases/download/v2.0.0-rc.5/Open-Local-2.0.0-rc.5.zip). Review the files before installing. The mod reads terminal text and supported session files, runs local programs and can transfer files through your existing Herdr connection. See [Data and scope](#data-and-scope).
+Download and extract the [release ZIP](https://github.com/netruner/herdr-open-local/releases/download/v2.0.0-rc.6/Open-Local-2.0.0-rc.6.zip). Review the files before installing. The mod reads terminal text and supported session files, runs local programs and can transfer files through your existing Herdr connection. See [Data and scope](#data-and-scope).
 
 Use a running Herdr desktop app with a personal clone of a layout, the herdr-app and hc commands in PATH, and Python 3.10 or later. Herdr 0.1.21 on macOS is the reference build. Run the following in the extracted directory. On Windows substitute py -3 for python3. Set HERDR_APP_HOME if your installation uses a different config directory.
 
@@ -39,6 +39,23 @@ Remote sessions need Python 3.10+ on the remote computer for file transfer and t
 Open the command palette and choose **Open Local - Files, links and previews**. The optional shortcut is **⌘⇧O** on macOS or **Ctrl+Shift+O** on Windows and Linux. If you only want the panel, copy the folder `mods/open-local` into your Herdr mods directory without overwriting an existing installation. The installer also registers the file link handler.
 
 ## Use
+
+### Updating an existing installation
+
+There is no automatic updater. Close the Open Local panel, extract the new ZIP
+to a new folder, and run these commands from its `herdr-open-local` directory
+while Herdr is running:
+
+    python3 install.py
+    python3 install.py --apply
+
+On Windows use `py -3` instead of `python3`. The first command shows the plan;
+the second backs up and replaces changed mod files. Saved files, filters,
+language preference, recent history and existing menu/shortcut configuration
+remain in your Herdr profile. Reopen Open Local after installing. You do not
+need to install anything on the remote computer.
+
+### Working with files
 
 **Download all** saves the filtered list to a new Open Local folder in Downloads. Keep the panel open until the summary appears, then select **Show folder**. Each host/path pair is copied once. Name collisions get numbered. Web addresses, directories and symbolic links are skipped. HTML is copied alone. The remote limit is 25 MB per file.
 

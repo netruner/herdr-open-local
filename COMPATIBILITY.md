@@ -1,6 +1,15 @@
-# Open Local 2.0.0-rc.5 - compatibility
+# Open Local 2.0.0-rc.6 - compatibility
 
-Evidence recorded on 2026-12-13. This is a private test candidate. The system that draws the Herdr window opens the result. The terminal machine supplies files and transcripts. A model change does not affect parsing unless the client changes its output format.
+Evidence updated on 2026-12-19. This is a public preview. The system that draws the Herdr window opens the result. The terminal machine supplies files and transcripts. A model change does not affect parsing unless the client changes its output format.
+
+RC6 fixes hc's 8 MiB stdout truncation using bounded response frames and SHA-256
+verification. Regression tests cover large single files and HTML bundles,
+changed sources, truncated responses and corrupted frames. On Herdr 0.1.21,
+macOS to remote macOS transfers passed for an approximately 12 MB HTML page
+with 24 bundle files, a PNG and a 13 MB video; local copies matched source
+checksums. Video download also passed. The HTML opened in Safari from the live
+panel, and the user accepted the fix. This does not certify every native action
+or add live Windows/Linux desktop coverage.
 
 RC5 compact and expanded views were rendered on macOS. Settings toggling and filter retention were tested with an in-memory store.
 

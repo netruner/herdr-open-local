@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased
+## 2.0.0-rc.6 - 2026-12-19
 
 - Transfer remote worker responses in bounded, checksum-verified frames so HTML
   bundles, videos and downloads within the existing 25 MB limit survive hc's
@@ -8,6 +8,16 @@
   error. Frames re-read the source without creating remote temporary files.
 - Identify the remote session folder and offer copying its path instead of
   unsupported Open, Finder and Quick Look actions. Skip it in bulk downloads.
+
+Verified on macOS with a remote Mac: an approximately 12 MB HTML page and its
+24-file bundle, PNG transfer, and a 13 MB video transfer and download. Copied
+files matched the source SHA-256 checksums. Opening the HTML from the live panel
+in Safari passed, followed by user acceptance. Windows and Linux desktop checks
+remain outstanding.
+
+Existing users: download the RC6 ZIP, extract it, then run `python3 install.py`
+and `python3 install.py --apply`. The installer backs up replaced files and
+preserves saved items, filters and existing menu/shortcut configuration.
 
 ## 2.0.0-rc.5
 
